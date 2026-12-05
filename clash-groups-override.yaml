@@ -1,0 +1,472 @@
+# ============================================================
+# clash-for-fnos 分组覆写文件（只保留基础分组与选择）
+# 提取自：个人 mihomo / clash-for-fnos 主配置（2026-11-30 23:27 版）
+#
+# 内容：proxy-groups 共 40 个分组
+#   - select 分组：候选列表（手动选择/AI/GitHub/地区组…）
+#   - url-test 分组：filter/exclude-filter/interval/tolerance/url
+#     （含 AI 专用 的 chatgpt.com 测速地址、各地区自动选择）
+#
+# 用途：作为面板 profile 的分组覆写（override）使用。
+#   面板 `_global.override.yaml` 的合并规则是「对象递归合并、数组整体替换」，
+#   所以这里的 proxy-groups 会整体替换订阅/配置自带的同名数组，必须保持完整。
+#
+# 刻意不包含（重要）：
+#   - proxies / proxy-providers：数组整体替换会清空订阅节点；直连/拒绝
+#     由 profile 自带 proxies 提供，分组里照旧引用即可。
+#   - 订阅里的私人域名 / hosts 覆盖（如内网域名解析）：
+#     属于私人基础设施，未纳入本文件，共享时也不应带上。
+#   - rules / rule-providers / rule-anchor：规则走单独的规则覆写文件
+#     （_global.rules.yaml 的 prepend/append/delete 形式）。
+#   - dns / tun / hosts / 端口 / secret 等：属于「基础配置」，不是分组，
+#     继续留在 profile 或 _global.override.yaml 里。
+# ============================================================
+
+proxy-groups:
+  - filter: ^((?!(直连|拒绝|剩余流量|套餐到期)).)*$
+    include-all: true
+    name: 手动选择
+    proxies:
+      - 自动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - filter: ^((?!(直连|拒绝|剩余流量|套餐到期)).)*$
+    include-all: true
+    interval: 300
+    lazy: true
+    name: 自动选择
+    tolerance: 50
+    type: url-test
+  - exclude-filter: 直连|拒绝|剩余流量|套餐到期
+    filter: 新加坡|美国|日本
+    include-all: true
+    interval: 300
+    lazy: true
+    name: AI 专用
+    tolerance: 50
+    type: url-test
+    url: https://chatgpt.com/cdn-cgi/trace
+  - name: AI
+    proxies:
+      - 美国
+      - AI 专用
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: GitHub
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Telegram
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Twitter(X)
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: WhatsApp
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Facebook
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Steam
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Game
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: YouTube
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: TikTok
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Disney
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Netflix
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: HBO
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Spotify
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Crypto
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Amazon
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Apple
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Microsoft
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Google
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: Test
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: 国外
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: 国内
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - name: 其他
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - 直连
+      - 拒绝
+    type: select
+  - filter: "(?=.*(广港|香港|HK|Hong Kong|\U0001F1ED\U0001F1F0|HongKong)).*$"
+    include-all: true
+    name: 香港
+    proxies:
+      - 香港-自动
+    type: select
+  - filter: "(?=.*(广台|台湾|台灣|TW|Tai Wan|\U0001F1F9\U0001F1FC|TaiWan|Taiwan)).*$"
+    include-all: true
+    name: 台湾
+    proxies:
+      - 台湾-自动
+    type: select
+  - filter: "(?=.*(广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|\U0001F1EF\U0001F1F5|Japan)).*$"
+    include-all: true
+    name: 日本
+    proxies:
+      - 日本-自动
+    type: select
+  - filter: "(?=.*(广新|新加坡|SG|坡|狮城|\U0001F1F8\U0001F1EC|Singapore)).*$"
+    include-all: true
+    name: 新加坡
+    proxies:
+      - 新加坡-自动
+    type: select
+  - filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|\U0001F1F0\U0001F1F7|Korea)).*$"
+    include-all: true
+    name: 韩国
+    proxies:
+      - 韩国-自动
+    type: select
+  - filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|\U0001F1FA\U0001F1F8|United States)).*$"
+    include-all: true
+    name: 美国
+    proxies:
+      - 美国-自动
+    type: select
+  - filter: "^((?!(直连|拒绝|广港|香港|HK|Hong Kong|\U0001F1ED\U0001F1F0|HongKong|广台|台湾|台灣|TW|Tai Wan|\U0001F1F9\U0001F1FC|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|\U0001F1EF\U0001F1F5|Japan|广新|新加坡|SG|坡|狮城|\U0001F1F8\U0001F1EC|Singapore|广韩|韩国|韓國|KR|首尔|春川|\U0001F1F0\U0001F1F7|Korea|广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|\U0001F1FA\U0001F1F8|United States)).)*$"
+    include-all: true
+    name: 其他地区
+    proxies:
+      - 其他-自动
+    type: select
+  - filter: "(?=.*(广港|香港|HK|Hong Kong|\U0001F1ED\U0001F1F0|HongKong)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 香港-自动
+    tolerance: 50
+    type: url-test
+  - filter: "(?=.*(广台|台湾|台灣|TW|Tai Wan|\U0001F1F9\U0001F1FC|TaiWan|Taiwan)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 台湾-自动
+    tolerance: 50
+    type: url-test
+  - filter: "(?=.*(广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|\U0001F1EF\U0001F1F5|Japan)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 日本-自动
+    tolerance: 50
+    type: url-test
+  - filter: "(?=.*(广新|新加坡|SG|坡|狮城|\U0001F1F8\U0001F1EC|Singapore)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 新加坡-自动
+    tolerance: 50
+    type: url-test
+  - filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|\U0001F1F0\U0001F1F7|Korea)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 韩国-自动
+    proxies:
+      - 自动选择
+    tolerance: 50
+    type: url-test
+  - filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|\U0001F1FA\U0001F1F8|United States)).*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 美国-自动
+    tolerance: 50
+    type: url-test
+  - filter: "^((?!(直连|拒绝|广港|香港|HK|Hong Kong|\U0001F1ED\U0001F1F0|HongKong|广台|台湾|台灣|TW|Tai Wan|\U0001F1F9\U0001F1FC|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|\U0001F1EF\U0001F1F5|Japan|广新|新加坡|SG|坡|狮城|\U0001F1F8\U0001F1EC|Singapore|广韩|韩国|韓國|KR|首尔|春川|\U0001F1F0\U0001F1F7|Korea|广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|\U0001F1FA\U0001F1F8|United States|英国|UK|剩余流量|套餐到期)).)*$"
+    include-all: true
+    interval: 600
+    lazy: true
+    name: 其他-自动
+    tolerance: 50
+    type: url-test
