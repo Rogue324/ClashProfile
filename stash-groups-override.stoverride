@@ -8,14 +8,14 @@
 #      （Stash 覆写对数组默认是前插而非替换，必须显式声明 #!replace）。
 #   3. 将原配置中的 `直连` / `拒绝` 替换为 Stash 内置策略 `DIRECT` / `REJECT`，
 #      并将 `国内` 组默认首选项设为 `DIRECT`，避免国内流量默认走代理。
-#   4. 7 个地区组直接设为 `url-test`（自动测速且支持在 Stash 中手动点选固定节点），
-#      不再拆分 `*-自动` 组，全版本 Stash 兼容且界面更简洁。
+#   4. 7 个地区组设为 `select`（方便手动挑选干净节点避开送中），
+#      需要自动测速时可在业务组中直接选 `自动选择` 或 `AI 专用`。
 #   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
 #   6. 不包含 proxies / proxy-providers / dns 等字段，不影响原订阅节点与 DNS。
 # ============================================================
 
 name: 分组与规则覆写
-desc: 精简版 21 个策略组（地区组直连 url-test）及配套分流规则，自动引入订阅节点与代理集
+desc: 精简版 21 个策略组（地区组支持手动选节点）及配套分流规则，自动引入订阅节点与代理集
 category: 策略组与规则
 
 proxy-groups: #!replace
@@ -218,60 +218,39 @@ proxy-groups: #!replace
       - REJECT
 
   - name: 香港
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广港|香港|HK|Hong Kong|🇭🇰|HongKong)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 台湾
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 日本
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 新加坡
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广新|新加坡|SG|坡|狮城|🇸🇬|Singapore)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 韩国
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 美国
-    type: url-test
+    type: select
     include-all: true
     filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
   - name: 其他地区
-    type: url-test
+    type: select
     include-all: true
     filter: "^((?!(广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea|广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
-    interval: 600
-    lazy: true
-    tolerance: 50
 
 rule-providers: #!replace
   Apple / Domain:
