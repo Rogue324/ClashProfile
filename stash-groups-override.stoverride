@@ -453,6 +453,8 @@ rule-providers: #!replace
 
 rules: #!replace
   - DOMAIN-SUFFIX,bitwarden.com,手动选择
+  - DOMAIN-SUFFIX,notebooklm.google.com,AI
+  - DOMAIN-SUFFIX,notebooklm.google,AI
   - RULE-SET,ChatGPT / Domain,AI
   - RULE-SET,Claude / Domain,AI
   - RULE-SET,Meta AI / Domain,AI
