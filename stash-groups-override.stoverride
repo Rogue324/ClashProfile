@@ -1,24 +1,22 @@
 # ============================================================
-# Stash 分组覆写文件（.stoverride）
-# 转换自：clash-groups-override.yaml（共 40 个策略组）
+# Stash 分组 + 分流规则覆写文件（.stoverride）
+# 转换自：clash-groups-override.yaml（共 40 个策略组 + 配套 MRS 规则集）
 #
 # 适配说明：
 #   1. 添加 Stash 覆写元数据（name / desc / category），仅用于界面展示。
-#   2. 使用 `proxy-groups: #!replace` 完整替换原订阅的策略组数组
+#   2. 使用 `#!replace` 完整替换原订阅的 proxy-groups / rule-providers / rules
 #      （Stash 覆写对数组默认是前插而非替换，必须显式声明 #!replace）。
 #   3. 将原配置中的 `直连` / `拒绝` 替换为 Stash 内置策略 `DIRECT` / `REJECT`，
-#      避免普通订阅未定义同名节点时报错。
-#   4. 将 `AI 专用` 的 exclude-filter 合并进 filter 正则，兼容 Stash 全版本
-#      （不再依赖 Stash 5.1+ 的 exclude-filter 字段）。
-#   5. 保留 `include-all: true` + `filter`，自动引入订阅中的所有顶级节点
-#      与 proxy-providers 远程代理集。
-#   6. 不包含 proxies / proxy-providers / rules / dns 等字段，
-#      仅覆写策略组，不影响原订阅节点与规则。
+#      并将 `国内` 组默认首选项设为 `DIRECT`，避免国内流量默认走代理。
+#   4. 将 `AI 专用` 的 exclude-filter 合并进 filter 正则，兼容 Stash 全版本。
+#   5. 配套全部 23 个分流策略组的 MRS 规则集（jsDelivr CDN 加速，低内存高效率），
+#      可直接套在任意 Stash 订阅上开箱即用。
+#   6. 不包含 proxies / proxy-providers / dns 等字段，不影响原订阅节点与 DNS。
 # ============================================================
 
-name: 分组覆写
-desc: 覆写全部策略组（40 个分组，含自动测速、AI 专用及各地区分组），自动引入订阅节点与代理集
-category: 策略组
+name: 分组与规则覆写
+desc: 完整覆写 40 个策略组及配套 MRS 分流规则，自动引入订阅节点与代理集
+category: 策略组与规则
 
 proxy-groups: #!replace
   - name: 手动选择
@@ -373,6 +371,7 @@ proxy-groups: #!replace
   - name: 国内
     type: select
     proxies:
+      - DIRECT
       - 自动选择
       - 手动选择
       - 香港
@@ -382,7 +381,6 @@ proxy-groups: #!replace
       - 韩国
       - 美国
       - 其他地区
-      - DIRECT
       - REJECT
 
   - name: 其他
@@ -506,3 +504,201 @@ proxy-groups: #!replace
     interval: 600
     lazy: true
     tolerance: 50
+
+rule-providers: #!replace
+  private:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+    interval: 86400
+  private_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+    interval: 86400
+  ai:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs
+    interval: 86400
+  github:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
+    interval: 86400
+  youtube:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs
+    interval: 86400
+  telegram:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs
+    interval: 86400
+  telegram_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs
+    interval: 86400
+  twitter:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs
+    interval: 86400
+  twitter_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs
+    interval: 86400
+  whatsapp:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/whatsapp.mrs
+    interval: 86400
+  facebook:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/facebook.mrs
+    interval: 86400
+  facebook_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/facebook.mrs
+    interval: 86400
+  steam:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs
+    interval: 86400
+  games:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games.mrs
+    interval: 86400
+  tiktok:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs
+    interval: 86400
+  disney:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs
+    interval: 86400
+  netflix:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs
+    interval: 86400
+  netflix_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs
+    interval: 86400
+  hbo:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs
+    interval: 86400
+  spotify:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs
+    interval: 86400
+  crypto:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-cryptocurrency.mrs
+    interval: 86400
+  amazon:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/amazon.mrs
+    interval: 86400
+  apple:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs
+    interval: 86400
+  microsoft:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
+    interval: 86400
+  google:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
+    interval: 86400
+  google_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
+    interval: 86400
+  speedtest:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/speedtest.mrs
+    interval: 86400
+  cn:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+    interval: 86400
+  cn_ip:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
+    interval: 86400
+  geolocation_not_cn:
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs
+    interval: 86400
+
+rules: #!replace
+  # 局域网与私有地址直连
+  - RULE-SET,private,DIRECT
+  # AI 服务（置于 Google / Microsoft 之前，确保 Gemini / Copilot 命中 AI）
+  - RULE-SET,ai,AI
+  # 开发者与视频（置于 Microsoft / Google 之前）
+  - RULE-SET,github,GitHub
+  - RULE-SET,youtube,YouTube
+  # 社交与通讯
+  - RULE-SET,telegram,Telegram
+  - RULE-SET,twitter,Twitter(X)
+  - RULE-SET,whatsapp,WhatsApp
+  - RULE-SET,facebook,Facebook
+  # 游戏（Steam 置于 Game 之前）
+  - RULE-SET,steam,Steam
+  - RULE-SET,games,Game
+  # 流媒体
+  - RULE-SET,tiktok,TikTok
+  - RULE-SET,disney,Disney
+  - RULE-SET,netflix,Netflix
+  - RULE-SET,hbo,HBO
+  - RULE-SET,spotify,Spotify
+  # 加密货币
+  - RULE-SET,crypto,Crypto
+  # 大厂服务
+  - RULE-SET,amazon,Amazon
+  - RULE-SET,apple,Apple
+  - RULE-SET,microsoft,Microsoft
+  - RULE-SET,google,Google
+  # 测速
+  - RULE-SET,speedtest,Test
+  # 国内 / 国外域名分流
+  - RULE-SET,cn,国内
+  - RULE-SET,geolocation_not_cn,国外
+  # IP 段规则（no-resolve 避免触发不必要的 DNS 解析）
+  - RULE-SET,private_ip,DIRECT,no-resolve
+  - RULE-SET,telegram_ip,Telegram,no-resolve
+  - RULE-SET,twitter_ip,Twitter(X),no-resolve
+  - RULE-SET,facebook_ip,Facebook,no-resolve
+  - RULE-SET,netflix_ip,Netflix,no-resolve
+  - RULE-SET,google_ip,Google,no-resolve
+  - RULE-SET,cn_ip,国内,no-resolve
+  # 兜底规则
+  - MATCH,其他
+
