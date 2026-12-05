@@ -1,6 +1,6 @@
 # ============================================================
 # Stash 分组 + 分流规则覆写文件（.stoverride）
-# 转换并精简自：clash-groups-override.yaml（共 32 个策略组 + 31 个规则集）
+# 转换并精简自：clash-groups-override.yaml（共 28 个策略组 + 25 个规则集）
 #
 # 适配说明：
 #   1. 添加 Stash 覆写元数据（name / desc / category），仅用于界面展示。
@@ -14,7 +14,7 @@
 # ============================================================
 
 name: 分组与规则覆写
-desc: 精简版 32 个策略组及配套分流规则，自动引入订阅节点与代理集
+desc: 精简版 28 个策略组及配套分流规则，自动引入订阅节点与代理集
 category: 策略组与规则
 
 proxy-groups: #!replace
@@ -68,21 +68,6 @@ proxy-groups: #!replace
       - REJECT
 
   - name: GitHub
-    type: select
-    proxies:
-      - 自动选择
-      - 手动选择
-      - 香港
-      - 新加坡
-      - 台湾
-      - 日本
-      - 韩国
-      - 美国
-      - 其他地区
-      - DIRECT
-      - REJECT
-
-  - name: Facebook
     type: select
     proxies:
       - 自动选择
@@ -157,36 +142,6 @@ proxy-groups: #!replace
       - DIRECT
       - REJECT
 
-  - name: Crypto
-    type: select
-    proxies:
-      - 自动选择
-      - 手动选择
-      - 香港
-      - 新加坡
-      - 台湾
-      - 日本
-      - 韩国
-      - 美国
-      - 其他地区
-      - DIRECT
-      - REJECT
-
-  - name: Amazon
-    type: select
-    proxies:
-      - 自动选择
-      - 手动选择
-      - 香港
-      - 新加坡
-      - 台湾
-      - 日本
-      - 韩国
-      - 美国
-      - 其他地区
-      - DIRECT
-      - REJECT
-
   - name: Apple
     type: select
     proxies:
@@ -203,21 +158,6 @@ proxy-groups: #!replace
       - REJECT
 
   - name: Google
-    type: select
-    proxies:
-      - 自动选择
-      - 手动选择
-      - 香港
-      - 新加坡
-      - 台湾
-      - 日本
-      - 韩国
-      - 美国
-      - 其他地区
-      - DIRECT
-      - REJECT
-
-  - name: Test
     type: select
     proxies:
       - 自动选择
@@ -385,11 +325,6 @@ proxy-groups: #!replace
     tolerance: 50
 
 rule-providers: #!replace
-  Amazon / Domain:
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/amazon.mrs
-    interval: 86400
   Apple / Domain:
     behavior: domain
     format: mrs
@@ -400,20 +335,10 @@ rule-providers: #!replace
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs
     interval: 86400
-  Binance / Domain:
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/binance.mrs
-    interval: 86400
   Blizzard / Domain:
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Blizzard/Blizzard.list
-    interval: 86400
-  Bybit / Domain:
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bybit.mrs
     interval: 86400
   ChatGPT / Domain:
     behavior: domain
@@ -450,11 +375,6 @@ rule-providers: #!replace
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EA/EA.list
     interval: 86400
-  Facebook / Domain:
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/facebook.mrs
-    interval: 86400
   Gemini / Domain:
     behavior: classical
     format: text
@@ -490,11 +410,6 @@ rule-providers: #!replace
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nintendo/Nintendo.list
     interval: 86400
-  OKX / Domain:
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/okx.mrs
-    interval: 86400
   Perplexity / Domain:
     behavior: domain
     format: mrs
@@ -520,11 +435,6 @@ rule-providers: #!replace
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs
     interval: 86400
-  TEST / Domain:
-    behavior: classical
-    format: text
-    url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/Check.list
-    interval: 86400
   TikTok / Domain:
     behavior: domain
     format: mrs
@@ -543,7 +453,6 @@ rule-providers: #!replace
 
 rules: #!replace
   - DOMAIN-SUFFIX,bitwarden.com,手动选择
-  - RULE-SET,TEST / Domain,Test
   - RULE-SET,ChatGPT / Domain,AI
   - RULE-SET,Claude / Domain,AI
   - RULE-SET,Meta AI / Domain,AI
@@ -551,13 +460,8 @@ rules: #!replace
   - RULE-SET,Copilot / Domain,AI
   - RULE-SET,Gemini / Domain,AI
   - RULE-SET,GitHub / Domain,GitHub
-  - RULE-SET,Facebook / Domain,Facebook
-  - RULE-SET,Amazon / Domain,Amazon
   - RULE-SET,Apple / Domain,Apple
   - RULE-SET,Apple-CN / Domain,Apple
-  - RULE-SET,OKX / Domain,Crypto
-  - RULE-SET,Bybit / Domain,Crypto
-  - RULE-SET,Binance / Domain,Crypto
   - RULE-SET,Youtube / Domain,YouTube
   - RULE-SET,TikTok / Domain,TikTok
   - RULE-SET,Steam / Domain,Steam
