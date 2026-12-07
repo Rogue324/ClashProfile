@@ -1,0 +1,61 @@
+name: Sync Stash Override
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "clash-groups-override.yaml"
+      - "scripts/sync_stash.py"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "clash-groups-override.yaml"
+      - "stash-groups-override.stoverride"
+      - "scripts/sync_stash.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-stash-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and verify sync (PR)
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/sync_stash.py --check
+
+      - name: Generate stash-groups-override.stoverride
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/sync_stash.py
+
+      - name: Verify generated file
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/sync_stash.py --check
+
+      - name: Commit and push updated Stash override
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- stash-groups-override.stoverride; then
+            echo "stash-groups-override.stoverride is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stash-groups-override.stoverride
+          git commit -m "chore: sync stash-groups-override.stoverride [skip ci]"
+          git push

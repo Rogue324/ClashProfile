@@ -1,16 +1,19 @@
 # ============================================================
-# Clash / Mihomo 通用分组与规则覆写文件（自洽版）
-# 与 stash-groups-override.stoverride 保持同步（共 21 个策略组 + 25 个规则集）
+# Clash / Mihomo 通用分组与规则覆写文件（自洽版 / 唯一数据源）
+# 共 21 个策略组 + 24 个规则集
+# stash-groups-override.stoverride 由 scripts/sync_stash.py 自动同步生成
 #
 # 特性：
 #   1. 完全自洽：同时覆写 proxy-groups / rule-providers / rules，
 #      全部使用内置策略 DIRECT / REJECT，不依赖原订阅的分组名或自定义直连/拒绝节点。
 #   2. 可套用于任意 Clash / Mihomo 订阅（Clash Verge Rev / Mihomo Party /
 #      FlClash / clash-for-fnos 等），自动通过 `include-all: true` 引入原订阅全部节点。
-#   3. 7 个地区组设为 `select`（方便手动挑选干净节点避开送中）；
-#      需要自动测速时在业务组中选 `自动选择` 或 `AI 专用`。
-#   4. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
-#   5. 不包含 proxies / proxy-providers / dns / hosts / tun / secret 等字段，
+#   3. 7 个地区组与 `AI 专用` 设为 `select`（方便手动挑选干净节点避开送中），并忽略大小写且排除提示类假节点；
+#      需要自动测速时在业务组中选 `自动选择`。
+#   4. Google 域名与 IP 与 AI 共用 `AI` 策略组，保持同 IP 降低账号风控；
+#      Apple-CN 与 Steam-CN 优先直连，Private 域名/IP 置顶直连，屏蔽外网 QUIC（UDP 443）；IP 规则统一保留 `no-resolve` 防 DNS 泄露。
+#   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
+#   6. 不包含 proxies / proxy-providers / dns / hosts / tun / secret 等字段，
 #      不影响原订阅的节点和基础网络配置。
 # ============================================================
 
@@ -33,6 +36,8 @@ proxy-groups:
   - name: 自动选择
     type: url-test
     include-all: true
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护)).*$"
+    url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
     tolerance: 50
@@ -40,7 +45,7 @@ proxy-groups:
   - name: AI 专用
     type: select
     include-all: true
-    filter: "新加坡|美国|日本"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广新|新加坡|(?:^|[^a-z])sg(?:[^a-z]|$)|坡|狮城|🇸🇬|singapore|广美|(?:^|[^a-z])usa?(?:[^a-z]|$)|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|united ?states|广日|日本|(?:^|[^a-z])jp(?:[^a-z]|$)|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|japan|广台|台湾|台灣|(?:^|[^a-z])tw(?:[^a-z]|$)|tai ?wan|🇹🇼)).*$"
 
   - name: AI
     type: select
@@ -59,6 +64,21 @@ proxy-groups:
       - REJECT
 
   - name: GitHub
+    type: select
+    proxies:
+      - 自动选择
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - DIRECT
+      - REJECT
+
+  - name: Telegram
     type: select
     proxies:
       - 自动选择
@@ -149,22 +169,6 @@ proxy-groups:
       - DIRECT
       - REJECT
 
-  - name: Google
-    type: select
-    proxies:
-      - 自动选择
-      - AI 专用
-      - 手动选择
-      - 香港
-      - 新加坡
-      - 台湾
-      - 日本
-      - 韩国
-      - 美国
-      - 其他地区
-      - DIRECT
-      - REJECT
-
   - name: 国外
     type: select
     proxies:
@@ -213,39 +217,45 @@ proxy-groups:
   - name: 香港
     type: select
     include-all: true
-    filter: "(?=.*(广港|香港|HK|Hong Kong|🇭🇰|HongKong)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广港|香港|(?:^|[^a-z])hk(?:[^a-z]|$)|hong ?kong|🇭🇰)).*$"
 
   - name: 台湾
     type: select
     include-all: true
-    filter: "(?=.*(广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广台|台湾|台灣|(?:^|[^a-z])tw(?:[^a-z]|$)|tai ?wan|🇹🇼)).*$"
 
   - name: 日本
     type: select
     include-all: true
-    filter: "(?=.*(广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广日|日本|(?:^|[^a-z])jp(?:[^a-z]|$)|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|japan)).*$"
 
   - name: 新加坡
     type: select
     include-all: true
-    filter: "(?=.*(广新|新加坡|SG|坡|狮城|🇸🇬|Singapore)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广新|新加坡|(?:^|[^a-z])sg(?:[^a-z]|$)|坡|狮城|🇸🇬|singapore)).*$"
 
   - name: 韩国
     type: select
     include-all: true
-    filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广韩|韩国|韓國|(?:^|[^a-z])kr(?:[^a-z]|$)|首尔|春川|🇰🇷|korea)).*$"
 
   - name: 美国
     type: select
     include-all: true
-    filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广美|(?:^|[^a-z])usa?(?:[^a-z]|$)|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|united ?states)).*$"
 
   - name: 其他地区
     type: select
     include-all: true
-    filter: "^((?!(广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea|广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护|广港|香港|(?:^|[^a-z])hk(?:[^a-z]|$)|hong ?kong|🇭🇰|广台|台湾|台灣|(?:^|[^a-z])tw(?:[^a-z]|$)|tai ?wan|🇹🇼|广日|日本|(?:^|[^a-z])jp(?:[^a-z]|$)|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|japan|广新|新加坡|(?:^|[^a-z])sg(?:[^a-z]|$)|坡|狮城|🇸🇬|singapore|广韩|韩国|韓國|(?:^|[^a-z])kr(?:[^a-z]|$)|首尔|春川|🇰🇷|korea|广美|(?:^|[^a-z])usa?(?:[^a-z]|$)|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|united ?states)).*$"
 
 rule-providers:
+  AI / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs
+    interval: 86400
   Apple / Domain:
     type: http
     behavior: domain
@@ -264,12 +274,6 @@ rule-providers:
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Blizzard/Blizzard.list
     interval: 86400
-  ChatGPT / Domain:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs
-    interval: 86400
   China / Domain:
     type: http
     behavior: domain
@@ -282,18 +286,6 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
     interval: 86400
-  Claude / Domain:
-    type: http
-    behavior: classical
-    format: text
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.list
-    interval: 86400
-  Copilot / Domain:
-    type: http
-    behavior: classical
-    format: text
-    url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/Copilot.list
-    interval: 86400
   Direct / Domain:
     type: http
     behavior: classical
@@ -305,12 +297,6 @@ rule-providers:
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EA/EA.list
-    interval: 86400
-  Gemini / Domain:
-    type: http
-    behavior: classical
-    format: text
-    url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/Gemini.list
     interval: 86400
   GitHub / Domain:
     type: http
@@ -336,23 +322,11 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
     interval: 86400
-  Meta AI / Domain:
-    type: http
-    behavior: classical
-    format: text
-    url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/MetaAi.list
-    interval: 86400
-  Nintend / Domain:
+  Nintendo / Domain:
     type: http
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nintendo/Nintendo.list
-    interval: 86400
-  Perplexity / Domain:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/perplexity.mrs
     interval: 86400
   PlayStation / Domain:
     type: http
@@ -366,6 +340,12 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
     interval: 86400
+  Private / IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+    interval: 86400
   Proxy / Domain:
     type: http
     behavior: classical
@@ -377,6 +357,24 @@ rule-providers:
     behavior: domain
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs
+    interval: 86400
+  Steam-CN / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs
+    interval: 86400
+  Telegram / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs
+    interval: 86400
+  Telegram / IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs
     interval: 86400
   TikTok / Domain:
     type: http
@@ -398,27 +396,27 @@ rule-providers:
     interval: 86400
 
 rules:
+  - RULE-SET,Private / Domain,DIRECT
+  - RULE-SET,Private / IP,DIRECT,no-resolve
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   - DOMAIN-SUFFIX,bitwarden.com,手动选择
   - DOMAIN-SUFFIX,notebooklm.google.com,AI
   - DOMAIN-SUFFIX,notebooklm.google,AI
-  - RULE-SET,ChatGPT / Domain,AI
-  - RULE-SET,Claude / Domain,AI
-  - RULE-SET,Meta AI / Domain,AI
-  - RULE-SET,Perplexity / Domain,AI
-  - RULE-SET,Copilot / Domain,AI
-  - RULE-SET,Gemini / Domain,AI
+  - RULE-SET,AI / Domain,AI
   - RULE-SET,GitHub / Domain,GitHub
+  - RULE-SET,Telegram / Domain,Telegram
+  - RULE-SET,Telegram / IP,Telegram,no-resolve
+  - RULE-SET,Apple-CN / Domain,国内
   - RULE-SET,Apple / Domain,Apple
-  - RULE-SET,Apple-CN / Domain,Apple
   - RULE-SET,Youtube / Domain,YouTube
   - RULE-SET,TikTok / Domain,TikTok
+  - RULE-SET,Steam-CN / Domain,国内
   - RULE-SET,Steam / Domain,Steam
   - RULE-SET,EA / Domain,Game
   - RULE-SET,Blizzard / Domain,Game
   - RULE-SET,UBI / Domain,Game
   - RULE-SET,PlayStation / Domain,Game
-  - RULE-SET,Nintend / Domain,Game
+  - RULE-SET,Nintendo / Domain,Game
   - RULE-SET,Google / Domain,AI
   - RULE-SET,Google / IP,AI,no-resolve
   - RULE-SET,Proxy / Domain,国外
@@ -426,5 +424,4 @@ rules:
   - RULE-SET,Direct / Domain,国内
   - RULE-SET,China / Domain,国内
   - RULE-SET,China / IP,国内,no-resolve
-  - RULE-SET,Private / Domain,国内
   - MATCH,其他
