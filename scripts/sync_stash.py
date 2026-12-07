@@ -233,14 +233,14 @@ def generate_stash_override(clash_text: str, group_count: int, provider_count: i
 #   2. 使用 `#!replace` 完整替换原订阅的 proxy-groups / rule-providers / rules
 #      （Stash 覆写对数组默认是前插而非替换，必须显式声明 #!replace）。
 #   3. 移除 Clash 专用的 `rule-providers.*.type: http` 字段（Stash 默认 HTTP）。
-#   4. 7 个地区组与 `AI 专用` 设为 `select`（方便手动挑选干净节点避开送中），忽略大小写并排除提示类假节点；
-#      需要自动测速时可在业务组中直接选 `自动选择`。
+#   4. 7 个地区组设为 `url-test` 自动测速选优（300s / lazy / 50ms 容差），忽略大小写并排除提示类假节点；
+#      `AI 专用`（仅新/美/日）与 `手动选择` 保持 `select`，方便手动固定干净节点。
 #   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
 #   6. 不包含 proxies / proxy-providers / dns 等字段，不影响原订阅节点与 DNS。
 # ============================================================
 
 name: 分组与规则覆写
-desc: 精简版 {group_count} 个策略组（地区组支持手动选节点）及配套分流规则，自动引入订阅节点与代理集
+desc: 精简版 {group_count} 个策略组（地区组自动测速选优，AI 专用支持手动固定节点）及配套分流规则，自动引入订阅节点与代理集
 category: 策略组与规则
 """
 
