@@ -111,6 +111,7 @@ proxy-groups: #!replace
     type: select
     proxies:
       - 自动选择
+      - AI 专用
       - 手动选择
       - 香港
       - 新加坡
@@ -156,6 +157,7 @@ proxy-groups: #!replace
     type: select
     proxies:
       - 自动选择
+      - AI 专用
       - 手动选择
       - 香港
       - 新加坡
@@ -375,6 +377,7 @@ rule-providers: #!replace
     interval: 86400
 
 rules: #!replace
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   - DOMAIN-SUFFIX,bitwarden.com,手动选择
   - DOMAIN-SUFFIX,notebooklm.google.com,AI
   - DOMAIN-SUFFIX,notebooklm.google,AI
