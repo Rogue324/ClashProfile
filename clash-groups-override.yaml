@@ -9,7 +9,7 @@
 #   2. 可套用于任意 Clash / Mihomo 订阅（Clash Verge Rev / Mihomo Party /
 #      FlClash / clash-for-fnos 等），自动通过 `include-all: true` 引入原订阅全部节点。
 #   3. 7 个地区组设为 `url-test` 自动测速选优（300s / lazy / 50ms 容差），忽略大小写并排除提示类假节点；
-#      `AI 专用`（仅新/美/日）与 `手动选择` 保持 `select`，方便手动固定干净节点。
+#      `AI 专用`（仅新/美/日/韩，作为 `AI` 组默认项）与 `手动选择` 保持 `select`，方便手动固定干净节点。
 #   4. Google 域名与 IP 与 AI 共用 `AI` 策略组，保持同 IP 降低账号风控；
 #      Apple-CN 与 Steam-CN 优先直连，Private 域名/IP 置顶直连，屏蔽外网 QUIC（UDP 443）；IP 规则统一保留 `no-resolve` 防 DNS 泄露。
 #   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
@@ -45,13 +45,13 @@ proxy-groups:
   - name: AI 专用
     type: select
     include-all: true
-    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广新|新加坡|(?:^|[^a-z])sg(?:[^a-z]|$)|坡|狮城|🇸🇬|singapore|广美|(?:^|[^a-z])usa?(?:[^a-z]|$)|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|united ?states|广日|日本|(?:^|[^a-z])jp(?:[^a-z]|$)|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|japan)).*$"
+    filter: "(?i)^(?!.*(剩余|到期|套餐|官网|重置|流量|过期|地址|群组|频道|客服|通知|维护))(?=.*(广新|新加坡|(?:^|[^a-z])sg(?:[^a-z]|$)|坡|狮城|🇸🇬|singapore|广美|(?:^|[^a-z])usa?(?:[^a-z]|$)|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|united ?states|广日|日本|(?:^|[^a-z])jp(?:[^a-z]|$)|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|japan|广韩|韩国|韓國|(?:^|[^a-z])kr(?:[^a-z]|$)|首尔|春川|🇰🇷|korea)).*$"
 
   - name: AI
     type: select
     proxies:
-      - 美国
       - AI 专用
+      - 美国
       - 自动选择
       - 手动选择
       - 香港
