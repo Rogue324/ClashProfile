@@ -204,6 +204,7 @@ def validate_clash_config(text: str) -> tuple[int, int]:
     for specific, broad in (
         ("Apple-CN / Domain", "Apple / Domain"),
         ("Steam-CN / Domain", "Steam / Domain"),
+        ("AppleTV / Domain", "Apple / Domain"),
     ):
         if specific in rule_set_order and broad in rule_set_order:
             if rule_set_order.index(specific) > rule_set_order.index(broad):
@@ -235,6 +236,7 @@ def generate_stash_override(clash_text: str, group_count: int, provider_count: i
 #   3. 移除 Clash 专用的 `rule-providers.*.type: http` 字段（Stash 默认 HTTP）。
 #   4. 7 个地区组设为 `url-test` 自动测速选优（300s / lazy / 50ms 容差），忽略大小写并排除提示类假节点；
 #      `AI 专用`（仅新/美/日/韩，作为 `AI` 组默认项）与 `手动选择` 保持 `select`，方便手动固定干净节点。
+#      `流媒体` 组汇总 Netflix / Disney+ / HBO Max / Prime Video / Hulu / Apple TV+ / DAZN / Twitch / Spotify，默认自动选择。
 #   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
 #   6. 不包含 proxies / proxy-providers / dns 等字段，不影响原订阅节点与 DNS。
 # ============================================================

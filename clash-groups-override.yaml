@@ -1,6 +1,6 @@
 # ============================================================
 # Clash / Mihomo 通用分组与规则覆写文件（自洽版 / 唯一数据源）
-# 共 21 个策略组 + 24 个规则集
+# 共 22 个策略组 + 34 个规则集
 # stash-groups-override.stoverride 由 scripts/sync_stash.py 自动同步生成
 #
 # 特性：
@@ -11,7 +11,8 @@
 #   3. 7 个地区组设为 `url-test` 自动测速选优（300s / lazy / 50ms 容差），忽略大小写并排除提示类假节点；
 #      `AI 专用`（仅新/美/日/韩，作为 `AI` 组默认项）与 `手动选择` 保持 `select`，方便手动固定干净节点。
 #   4. Google 域名与 IP 与 AI 共用 `AI` 策略组，保持同 IP 降低账号风控；
-#      Apple-CN 与 Steam-CN 优先直连，Private 域名/IP 置顶直连，屏蔽外网 QUIC（UDP 443）；IP 规则统一保留 `no-resolve` 防 DNS 泄露。
+#      Apple-CN 与 Steam-CN 优先直连，Private 域名/IP 置顶直连，屏蔽走代理流量的 QUIC（UDP 443，国内直连流量不受影响）；IP 规则统一保留 `no-resolve` 防 DNS 泄露。
+#      `流媒体` 组汇总 Netflix / Disney+ / HBO Max / Prime Video / Hulu / Apple TV+ / DAZN / Twitch / Spotify，默认自动选择。
 #   5. 规则集统一使用 jsDelivr CDN，不含任何个人或私有域名。
 #   6. 不包含 proxies / proxy-providers / dns / hosts / tun / secret 等字段，
 #      不影响原订阅的节点和基础网络配置。
@@ -128,6 +129,21 @@ proxy-groups:
     proxies:
       - 自动选择
       - AI 专用
+      - 手动选择
+      - 香港
+      - 新加坡
+      - 台湾
+      - 日本
+      - 韩国
+      - 美国
+      - 其他地区
+      - DIRECT
+      - REJECT
+
+  - name: 流媒体
+    type: select
+    proxies:
+      - 自动选择
       - 手动选择
       - 香港
       - 新加坡
@@ -296,6 +312,12 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs
     interval: 86400
+  AppleTV / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-tvplus.mrs
+    interval: 86400
   Blizzard / Domain:
     type: http
     behavior: classical
@@ -314,11 +336,23 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
     interval: 86400
+  DAZN / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/dazn.mrs
+    interval: 86400
   Direct / Domain:
     type: http
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/Direct.list
+    interval: 86400
+  Disney / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs
     interval: 86400
   EA / Domain:
     type: http
@@ -350,6 +384,30 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
     interval: 86400
+  HBO / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hbo.mrs
+    interval: 86400
+  Hulu / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/hulu.mrs
+    interval: 86400
+  Netflix / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs
+    interval: 86400
+  Netflix / IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs
+    interval: 86400
   Nintendo / Domain:
     type: http
     behavior: classical
@@ -361,6 +419,12 @@ rule-providers:
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PlayStation/PlayStation.list
+    interval: 86400
+  PrimeVideo / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/primevideo.mrs
     interval: 86400
   Private / Domain:
     type: http
@@ -379,6 +443,12 @@ rule-providers:
     behavior: classical
     format: text
     url: https://cdn.jsdelivr.net/gh/liandu2024/clash@main/list/Proxy.list
+    interval: 86400
+  Spotify / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs
     interval: 86400
   Steam / Domain:
     type: http
@@ -410,6 +480,12 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs
     interval: 86400
+  Twitch / Domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs
+    interval: 86400
   UBI / Domain:
     type: http
     behavior: classical
@@ -426,14 +502,22 @@ rule-providers:
 rules:
   - RULE-SET,Private / Domain,DIRECT
   - RULE-SET,Private / IP,DIRECT,no-resolve
-  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,Direct / Domain),(RULE-SET,Apple-CN / Domain),(RULE-SET,Steam-CN / Domain),(RULE-SET,China / Domain),(RULE-SET,China / IP,no-resolve)))))),REJECT
   - DOMAIN-SUFFIX,bitwarden.com,手动选择
-  - DOMAIN-SUFFIX,notebooklm.google.com,AI
-  - DOMAIN-SUFFIX,notebooklm.google,AI
   - RULE-SET,AI / Domain,AI
   - RULE-SET,GitHub / Domain,GitHub
   - RULE-SET,Telegram / Domain,Telegram
   - RULE-SET,Telegram / IP,Telegram,no-resolve
+  - RULE-SET,Netflix / Domain,流媒体
+  - RULE-SET,Netflix / IP,流媒体,no-resolve
+  - RULE-SET,Disney / Domain,流媒体
+  - RULE-SET,HBO / Domain,流媒体
+  - RULE-SET,PrimeVideo / Domain,流媒体
+  - RULE-SET,Hulu / Domain,流媒体
+  - RULE-SET,AppleTV / Domain,流媒体
+  - RULE-SET,DAZN / Domain,流媒体
+  - RULE-SET,Twitch / Domain,流媒体
+  - RULE-SET,Spotify / Domain,流媒体
   - RULE-SET,Apple-CN / Domain,国内
   - RULE-SET,Apple / Domain,Apple
   - RULE-SET,Youtube / Domain,YouTube
